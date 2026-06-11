@@ -1,0 +1,8 @@
+com\fynxt\trading\service\OrderServiceTest$CancelOrder.class
+com\fynxt\trading\controller\TradingIntegrationTest.class
+com\fynxt\trading\service\OrderServiceTest.class
+com\fynxt\trading\analysis\SectorOverlapAnalyzerTest.class
+com\fynxt\trading\service\ConcurrencyTest.class
+com\fynxt\trading\service\OrderServiceTest$PlaceOrder.class
+com\fynxt\trading\service\PortfolioServiceTest.class
+com\fynxt\trading\service\OrderServiceTest$FillOrder.class

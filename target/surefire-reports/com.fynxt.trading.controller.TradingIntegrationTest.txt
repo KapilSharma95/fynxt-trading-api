@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.fynxt.trading.controller.TradingIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.181 s -- in com.fynxt.trading.controller.TradingIntegrationTest

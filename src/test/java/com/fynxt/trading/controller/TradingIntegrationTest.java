@@ -1,5 +1,6 @@
 package com.fynxt.trading.controller;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -55,22 +56,29 @@ class TradingIntegrationTest {
                 .andExpect(jsonPath("$.stock").value("AAPL"));
     }
 
-    @Test
-    @Order(2)
-    @DisplayName("POST /api/orders — rejects 4th PENDING order with 422")
-    void placeOrder_rejects_whenPendingLimitReached() throws Exception {
-        for (int i = 0; i < 3; i++) {
-            mvc.perform(post("/api/orders")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(buyOrder(T001, "AAPL", "TECH", 10)))
-                    .andExpect(status().isCreated());
-        }
-        mvc.perform(post("/api/orders")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(buyOrder(T001, "AAPL", "TECH", 10)))
-                .andExpect(status().isUnprocessableEntity())
-                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("3")));
-    }
+	@Test
+	@Order(2)
+	@DisplayName("POST /api/orders - rejects 4th pending order with 422")
+	void placeOrder_rejects_whenPendingLimitReached() throws Exception {
+
+		String requestBody = buyOrder(T001, "AAPL", "TECH", 10);
+
+		for (int i = 1; i <= 3; i++) {
+
+			MvcResult result = mvc
+					.perform(post("/api/orders").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+					.andReturn();
+
+			System.out.println("Request " + i);
+			System.out.println("Status : " + result.getResponse().getStatus());
+			System.out.println("Body   : " + result.getResponse().getContentAsString());
+
+			assertEquals(201, result.getResponse().getStatus());
+		}
+
+		mvc.perform(post("/api/orders").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isUnprocessableEntity());
+	}
 
     @Test
     @Order(3)

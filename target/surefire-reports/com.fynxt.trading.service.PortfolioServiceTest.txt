@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.fynxt.trading.service.PortfolioServiceTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.196 s -- in com.fynxt.trading.service.PortfolioServiceTest
